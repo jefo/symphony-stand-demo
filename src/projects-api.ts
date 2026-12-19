@@ -17,12 +17,15 @@ export class ProjectsStore {
     return [...this.projects];
   }
 
-  /**
-   * Intentional demo bug for Issue #41:
-   * - Does NOT reject empty/whitespace titles with HTTP 400.
-   * - Does NOT reject duplicate slugs with HTTP 409.
-   */
   createProject(input: { title: string; slug: string }): ApiResponse<ProjectRecord | { error: string }> {
+    if (input.title.trim().length === 0) {
+      return { status: 400, body: { error: 'Project title is required.' } };
+    }
+
+    if (this.projects.some((project) => project.slug === input.slug)) {
+      return { status: 409, body: { error: 'A project with this slug already exists.' } };
+    }
+
     const record: ProjectRecord = {
       id: `prj_${this.projects.length + 1}`,
       slug: input.slug,
