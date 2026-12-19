@@ -9,3 +9,9 @@ test('renders list items when projects exist', () => {
   assert.match(html, /data-slug="alpha"/);
   assert.match(html, /Alpha/);
 });
+
+test('renders an empty state when there are no projects', () => {
+  const html = renderProjectsListHtml([]);
+  assert.match(html, /class="projects-empty"/);
+  assert.match(html, /No projects yet/);
+});
